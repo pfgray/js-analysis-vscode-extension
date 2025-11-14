@@ -1,0 +1,68 @@
+{
+  "name": "function-analyzer",
+  "displayName": "Function Analyzer",
+  "repository": "git@github.com:pfgray/vscode-ts-analyzer.git",
+  "description": "Analyzes TypeScript/JavaScript functions and generates PlantUML diagrams showing function call relationships",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "functionAnalyzer.analyzeFile",
+        "title": "Analyze File",
+        "category": "Function Analyzer"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "functionAnalyzer.analyzeFile",
+          "when": "editorTextFocus && (resourceExtname == .ts || resourceExtname == .tsx || resourceExtname == .js || resourceExtname == .jsx)",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "Function Analyzer",
+      "properties": {
+        "functionAnalyzer.plantumlBinaryPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to PlantUML binary. If empty, uses PLANTUML_BINARY environment variable or system PATH."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "pnpm exec vsce package --no-dependencies",
+    "build": "pnpm compile"
+  },
+  "devDependencies": {
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@vscode/vsce": "^3.7.0",
+    "effect": "^3.19.2",
+    "plantuml-encoder": "^1.4.0"
+  },
+  "files": [
+    "dist/**/*",
+    "LICENSE"
+  ]
+}
